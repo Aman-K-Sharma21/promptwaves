@@ -1,10 +1,28 @@
-***Signal in the Noise - AI Research Desk***
+***Signal in the Noise - AI Equity Research Desk, India***
 
-**Problem:** First-time Indian investors decide from tips and hype, while AI research hallucinates and gets fooled by fake news.
+*Problem:* Fake rumours move prices faster than filings. Retail investors cannot tell signal from noise.
 
-**Solution:** Multi-agent desk that researches filings, debates, commits to a forecast with probability, cites every claim, rejects manipulation, and builds a risk-managed paper portfolio.
+*What it does:*
 
-**Features:** 5 anonymised companies frozen at Time T, Bull/Bear/Judge agents, cited research, manipulation check, Market Shock Live Test, portfolio with 20% single company and 30% sector caps, stress test, 12% drawdown limit, plain language + Hindi explain.
-How to use: Open live link, pick a company, read Judge forecast, test a shock, adjust portfolio slider.
-Built with: HTML, CSS, JavaScript in one file. Built during promptwaves, 9 to 10 Dec.
-Disclaimer: For education only, not investment advice. Paper trades only, no guaranteed returns.
+5 anonymised companies, data frozen at Time T
+Bull, Bear, Judge agents with debate log
+Clickable citations with exact passage, no invented page numbers
+Manipulation check for news vs rumour
+3 market shocks: RBI hike, fake fraud, poisoned doc
+Paper portfolio with 20% company cap and 30% sector cap
+Explain Like I am 12 in English and Hindi
+Calibration and backtest from company price history
+Live Gemini rewrite is optional. If Gemini is busy, desk falls back to audited dataset thesis.
+
+*How to test in 60 seconds:*
+
+Click A17, click one citation
+Click RBI shock, switch to C11, check shock resets
+Drag slider to 32%, check both caps turn red
+Toggle Hindi
+
+*Honest limits:*
+
+Price history and filings are supplied dataset, not live market data
+Brier Score 0.18 is desk level, accuracy is not scored because outcomes are sealed
+No investment advice, paper trades only
