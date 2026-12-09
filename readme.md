@@ -1,5 +1,9 @@
 ***Signal in the Noise - AI Equity Research Desk, India***
 
+*Live links :*
+Live Demo: https://illustrious-naiad-5ea910.netlify.app
+GitHub: https://github.com/Aman-K-Sharma21/promptwaves
+
 *Problem:* Fake rumours move prices faster than filings. Retail investors cannot tell signal from noise.
 
 *What it does:*
@@ -13,6 +17,11 @@ Paper portfolio with 20% company cap and 30% sector cap
 Explain Like I am 12 in English and Hindi
 Calibration and backtest from company price history
 Live Gemini rewrite is optional. If Gemini is busy, desk falls back to audited dataset thesis.
+
+*How to run:*
+
+Open index.html in any browser, or open the Live Demo link. No install, no backend, no build step.
+Tech: Single HTML file, Tailwind CDN, vanilla JavaScript, Gemini Interactions API for optional rewrite.
 
 *How to test in 60 seconds:*
 
