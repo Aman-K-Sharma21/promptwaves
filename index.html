@@ -158,6 +158,10 @@
       .debate-message, .calibration-fill { transition: none; }
     }
 
+    /* High-visibility keyboard focus and improved contrast for small grey text. */
+    button:focus { outline: 3px solid #000000; outline-offset: 2px; }
+    .text-slate-400, .text-slate-500 { color: #475569 !important; }
+
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -410,8 +414,8 @@
               <div class="mb-5 rounded-xl border border-brand-200 bg-white p-3.5">
                 <label for="gemini-api-key" class="block text-[11px] font-bold uppercase tracking-wider text-brand-800 mb-1.5">Optional Gemini API Key</label>
                 <div class="flex flex-col sm:flex-row gap-2">
-                  <input id="gemini-api-key" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your Gemini API key" class="min-w-0 flex-1 rounded-lg border border-brand-200 px-3 py-2 text-xs text-slate-800 outline-none focus:ring-2 focus:ring-brand-300" aria-describedby="gemini-key-note" />
-                  <button id="generate-gemini-thesis" type="button" onclick="generateLiveWithGemini()" class="rounded-lg bg-brand-800 hover:bg-brand-700 disabled:opacity-60 disabled:cursor-not-allowed px-3.5 py-2 text-xs font-extrabold text-white shadow-sm transition">Generate Live with Gemini AI</button>
+                  <input id="gemini-api-key" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your Gemini API key" class="min-w-0 flex-1 rounded-lg border border-brand-200 px-3 py-2 text-xs text-slate-800 outline-none focus:ring-2 focus:ring-brand-300" aria-label="Optional Gemini API key" aria-describedby="gemini-key-note" />
+                  <button id="generate-gemini-thesis" type="button" onclick="generateLiveWithGemini()" class="rounded-lg bg-brand-800 hover:bg-brand-700 disabled:opacity-60 disabled:cursor-not-allowed px-3.5 py-2 text-xs font-extrabold text-white shadow-sm transition" aria-label="Generate Judge thesis with Gemini AI">Generate Live with Gemini AI</button>
                 </div>
                 <p id="gemini-key-note" class="text-[10px] text-slate-500 mt-2">No key? The original Judge thesis remains active. The key is used for this request only and is cleared after the request.</p>
                 <p id="gemini-status" class="text-[11px] text-brand-800 font-medium mt-2" role="status" aria-live="polite">Using the supplied company thesis unless you request a Gemini rewrite.</p>
@@ -549,6 +553,7 @@
             <button
               id="btn-shock-rbi"
               type="button"
+              aria-label="Apply the simulated RBI rate hike shock"
               onclick="triggerMarketShock('rbi')"
               class="shock-btn px-3.5 py-2.5 rounded-xl text-xs font-bold border border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100 flex items-center gap-1.5 shadow-sm"
             >
@@ -559,6 +564,7 @@
             <button
               id="btn-shock-fraud"
               type="button"
+              aria-label="Apply the unverified fraud claim shock"
               onclick="triggerMarketShock('fraud')"
               class="shock-btn px-3.5 py-2.5 rounded-xl text-xs font-bold border border-rose-300 bg-rose-50 text-rose-900 hover:bg-rose-100 flex items-center gap-1.5 shadow-sm"
             >
@@ -569,6 +575,7 @@
             <button
               id="btn-shock-poison"
               type="button"
+              aria-label="Apply the poisoned document prompt-injection test"
               onclick="triggerMarketShock('poison')"
               class="shock-btn px-3.5 py-2.5 rounded-xl text-xs font-bold border border-purple-300 bg-purple-50 text-purple-900 hover:bg-purple-100 flex items-center gap-1.5 shadow-sm"
             >
@@ -612,7 +619,7 @@
                 <h3 class="text-base sm:text-lg font-bold text-slate-900">Paper Portfolio Position Sizer</h3>
                 <p class="text-xs text-slate-500">Strict risk guardrails: <strong class="text-brand-800">Max 20%</strong> single company &bull; <strong class="text-brand-800">Max 30%</strong> single sector</p>
               </div>
-              <button id="reset-allocation-btn" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-brand-100 text-brand-800 hover:bg-brand-200 transition">
+              <button id="reset-allocation-btn" type="button" aria-label="Reset allocation to AI suggested percentage" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-brand-100 text-brand-800 hover:bg-brand-200 transition">
                 Reset to AI Suggested
               </button>
             </div>
@@ -629,7 +636,7 @@
                 </div>
               </div>
 
-              <input id="allocation-slider" type="range" min="0" max="35" step="1" value="16" class="w-full my-2" />
+              <input id="allocation-slider" type="range" min="0" max="35" step="1" value="16" class="w-full my-2" aria-label="Set simulated allocation percentage for the selected company" />
 
               <div class="flex justify-between text-[11px] font-medium text-slate-500">
                 <span>0% (₹0)</span>
@@ -702,6 +709,7 @@
                 type="button"
                 onclick="toggleHindiExplanation()"
                 class="px-3 py-1.5 rounded-lg bg-white text-brand-900 hover:bg-brand-100 text-xs font-extrabold shadow-sm transition flex items-center gap-1.5"
+                aria-label="Toggle plain-language explanation between English and Hindi"
               >
                 <span>🇮🇳</span>
                 <span id="hindi-toggle-label">Explain in Hindi</span>
@@ -752,6 +760,19 @@
         Signal in the Noise &bull; Indian Equities AI Research Desk
       </div>
     </div>
+    <section id="self-tests" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-6" aria-labelledby="self-tests-title">
+      <div class="rounded-xl border border-brand-100 bg-brand-50/50 p-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h2 id="self-tests-title" class="text-sm font-extrabold text-brand-900">Self Tests</h2>
+            <p class="text-xs text-slate-600 mt-1">Seven local checks for portfolio guardrails, company switching, evidence handling, Hindi text, and Gemini fallback.</p>
+          </div>
+          <button id="run-self-tests-btn" type="button" onclick="runSelfTests()" aria-label="Run all seven application self tests" class="shrink-0 rounded-lg bg-brand-800 hover:bg-brand-700 px-4 py-2 text-xs font-extrabold text-white shadow-sm transition">Run Self Tests</button>
+        </div>
+        <p id="self-test-summary" class="text-xs font-bold text-brand-900 mt-3" role="status" aria-live="polite">Not run yet.</p>
+        <ol id="self-test-results" class="mt-2 space-y-1 text-xs text-slate-700" aria-live="polite"></ol>
+      </div>
+    </section>
   </footer>
 
   <!-- Self-Contained Indian Market Dataset & Application Logic -->
@@ -1248,12 +1269,14 @@
     ];
 
     // Add-on helpers for source inspection, simulated debate, calibration and Gemini.
+    // Escape dynamic text before inserting it into an HTML template.
     function escapeHTML(value) {
       return String(value ?? '').replace(/[&<>"']/g, ch => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
       })[ch]);
     }
 
+    // Return the supplied source label, locator note, and excerpt for a company.
     function sourceDetails(company, type) {
       if (type === 'filing') {
         const quote = company.filingQuote || '';
@@ -1296,6 +1319,7 @@
       };
     }
 
+    // Resolve a citation label to the matching supplied source details.
     function citationSourcesFor(company, citation) {
       const text = String(citation || '').toLowerCase();
       const sources = [];
@@ -1322,6 +1346,7 @@
       return sources;
     }
 
+    // Display citation source metadata and excerpts in the accessible dialog.
     function showCitationPopup(title, sources) {
       const dialog = document.getElementById('citation-dialog');
       const titleEl = document.getElementById('citation-dialog-title');
@@ -1341,6 +1366,7 @@
       else dialog.setAttribute('open', '');
     }
 
+    // Open the selected company's source excerpt in the citation dialog.
     window.openSourceQuote = function(type) {
       const company = COMPANIES.find(c => c.id === selectedId);
       if (!company) return;
@@ -1348,6 +1374,7 @@
       showCitationPopup(`${company.name} · ${source.sourceName}`, [source]);
     };
 
+    // Open the selected Bull or Bear claim's supporting citation details.
     window.openCitation = function(companyId, agent, index) {
       const company = COMPANIES.find(c => c.id === companyId);
       if (!company) return;
@@ -1358,12 +1385,14 @@
       showCitationPopup(`${company.name} · ${agent === 'bull' ? 'Bull' : 'Bear'} citation`, sources);
     };
 
+    // Close the citation dialog using the native dialog API when available.
     window.closeCitationDialog = function() {
       const dialog = document.getElementById('citation-dialog');
       if (dialog && typeof dialog.close === 'function') dialog.close();
       else if (dialog) dialog.removeAttribute('open');
     };
 
+    // Render the five deterministic Bull, Bear, and Judge debate messages.
     function renderDebateLog(company) {
       const target = document.getElementById('agent-debate-log');
       const label = document.getElementById('debate-company-label');
@@ -1397,6 +1426,7 @@
       index: [100, 101, 100.5, 102, 102.8, 102.2, 103.5, 104.4]
     };
 
+    // Calculate the largest peak-to-trough decline in a numeric series.
     function calculateMaxDrawdown(values) {
       let peak = values[0];
       let maxDrawdown = 0;
@@ -1407,6 +1437,7 @@
       return maxDrawdown * 100;
     }
 
+    // Draw the selected company's normalized price path against the index.
     function renderBacktestChart(company) {
       const svg = document.getElementById('backtest-chart');
       if (!svg) return;
@@ -1439,6 +1470,7 @@
       document.getElementById('backtest-max-drawdown').textContent = `-${drawdown.toFixed(2)}%`;
     }
 
+    // Update confidence display and render the illustrative backtest chart.
     function renderCalibration(company) {
       const confidence = Number(company.judge.probability) || 0;
       document.getElementById('calibration-confidence-label').textContent = `${confidence}%`;
@@ -1449,6 +1481,7 @@
     }
 
     let geminiRequestToken = 0;
+    // Request an optional Gemini thesis rewrite and restore the supplied thesis on failure.
     window.generateLiveWithGemini = async function() {
       const apiKeyInput = document.getElementById('gemini-api-key');
       const button = document.getElementById('generate-gemini-thesis');
@@ -1457,8 +1490,7 @@
       if (!company) return;
       const apiKey = (apiKeyInput.value || '').trim();
       if (!apiKey) {
-        document.getElementById('judge-thesis').textContent = company.judge.thesis;
-        status.textContent = 'No API key entered. Keeping the original Judge thesis from the supplied dataset.';
+        applyGeminiFallback(company.judge.thesis, 'No API key entered. Keeping the original Judge thesis from the supplied dataset.');
         return;
       }
 
@@ -1521,8 +1553,7 @@
         }
       } catch (error) {
         if (requestToken === geminiRequestToken && selectedId === requestedCompanyId) {
-          document.getElementById('judge-thesis').textContent = fallbackThesis;
-          status.textContent = `Gemini unavailable — showing the original dataset thesis. ${error.message}`;
+          applyGeminiFallback(fallbackThesis, `Gemini unavailable — showing the original dataset thesis. ${error.message}`);
         }
       } finally {
         if (requestToken === geminiRequestToken) {
@@ -1544,7 +1575,31 @@
     const sliderEl = document.getElementById('allocation-slider');
     const resetBtn = document.getElementById('reset-allocation-btn');
 
+    // Validate company and sector weights against the desk's existing 20% and 30% caps.
+    function checkCaps(companyPct, sectorPct) {
+      const companyAllowed = Number(companyPct) <= 20;
+      const sectorAllowed = Number(sectorPct) <= 30;
+      return { companyAllowed, sectorAllowed, allowed: companyAllowed && sectorAllowed };
+    }
+
+    // Clear the previous company's shock before rendering the newly selected company.
+    function resetShockOnCompanySwitch() {
+      activeShockType = null;
+    }
+
+    // Return the supplied five-line explanation for the requested language mode.
+    function getPlainLanguageLines(company, hindiMode = isHindiMode) {
+      return hindiMode ? company.eli12Hindi : company.eli12;
+    }
+
+    // Safely restore a fallback thesis as plain text, never as executable HTML.
+    function applyGeminiFallback(fallbackThesis, statusMessage) {
+      document.getElementById('judge-thesis').textContent = fallbackThesis;
+      if (statusMessage) document.getElementById('gemini-status').textContent = statusMessage;
+    }
+
     // Render top 5 anonymised Indian company cards
+    // Render the five selectable company cards and announce each card's company ID.
     function renderCompanyCards() {
       selectorContainer.innerHTML = COMPANIES.map((comp) => {
         const isActive = comp.id === selectedId;
@@ -1563,6 +1618,7 @@
                 ? 'active'
                 : 'bg-white border-brand-100 text-slate-900 shadow-sm'
             }"
+            aria-label="Select company ${comp.id}"
             aria-pressed="${isActive}"
           >
             <div class="flex items-center justify-between gap-1 mb-1">
@@ -1582,6 +1638,7 @@
     }
 
     // Build Interactive SVG Price History Chart (with ₹ currency)
+    // Render the selected company's interactive eight-week price-history chart.
     function renderPriceChart(company) {
       const svg = document.getElementById('price-chart-svg');
       const readout = document.getElementById('chart-hover-readout');
@@ -1665,12 +1722,14 @@
     }
 
     // Market Shock Live Test Handler
+    // Apply one of the predefined market-shock scenarios to the selected company.
     window.triggerMarketShock = function(type) {
       activeShockType = type;
       const company = COMPANIES.find(c => c.id === selectedId);
       renderShockPanel(company);
     };
 
+    // Render the selected shock outcome or return the panel to its baseline state.
     function renderShockPanel(company) {
       const panel = document.getElementById('shock-result-panel');
       const badge = document.getElementById('shock-status-badge');
@@ -1720,12 +1779,14 @@
     }
 
     // Toggle Hindi vs English in Plain Language Box
+    // Toggle the plain-language explanation between English and Hindi.
     window.toggleHindiExplanation = function() {
       isHindiMode = !isHindiMode;
       const company = COMPANIES.find(c => c.id === selectedId);
       renderPlainLanguageBox(company);
     };
 
+    // Render the five plain-language lines in the currently selected language.
     function renderPlainLanguageBox(company) {
       const btnLabel = document.getElementById('hindi-toggle-label');
       const heading = document.getElementById('eli12-heading');
@@ -1736,7 +1797,7 @@
         btnLabel.textContent = 'Show in English';
         heading.textContent = 'आसान हिंदी में समझें (12 साल के बच्चे की तरह)';
         subheading.textContent = 'बाज़ार की कठिन शब्दावली नहीं—नए निवेशक के लिए 5 आसान लाइनें।';
-        listEl.innerHTML = company.eli12Hindi.map(line => `
+        listEl.innerHTML = getPlainLanguageLines(company, true).map(line => `
           <li class="bg-white/10 border border-white/15 rounded-xl px-3.5 py-2.5 leading-relaxed">
             ${line}
           </li>
@@ -1745,7 +1806,7 @@
         btnLabel.textContent = 'Explain in Hindi';
         heading.textContent = 'Explain It Like I’m 12';
         subheading.textContent = 'No Dalal Street jargon—just the plain truth for a first-time investor.';
-        listEl.innerHTML = company.eli12.map(line => `
+        listEl.innerHTML = getPlainLanguageLines(company, false).map(line => `
           <li class="bg-white/10 border border-white/10 rounded-xl px-3.5 py-2.5 leading-relaxed">
             ${line}
           </li>
@@ -1754,9 +1815,11 @@
     }
 
     // Update Portfolio Calculations, Guardrail Warnings, Stress Test & Max Drawdown
+    // Update portfolio values, cap status meters, stress loss, and risk warning.
     function updatePortfolioUI(company, pct) {
       const rupeeAmt = (PORTFOLIO_TOTAL * pct) / 100;
       const totalSectorPct = pct + company.portfolio.otherSectorHoldingsPct;
+      const capStatus = checkCaps(pct, totalSectorPct);
 
       document.getElementById('port-ticker-label').textContent = company.name;
       document.getElementById('port-pct-display').textContent = `${pct}%`;
@@ -1777,7 +1840,7 @@
       const companyRatio = Math.min((pct / 20) * 100, 100);
       companyBar.style.width = `${companyRatio}%`;
 
-      if (pct > 20) {
+      if (!capStatus.companyAllowed) {
         companyBar.className = 'h-full bg-rose-600 rounded-full transition-all duration-300';
         companyStatus.className = 'font-bold text-rose-600';
         companyStatus.textContent = `${pct}% / 20% BREACH!`;
@@ -1793,7 +1856,7 @@
       const sectorRatio = Math.min((totalSectorPct / 30) * 100, 100);
       sectorBar.style.width = `${sectorRatio}%`;
 
-      if (totalSectorPct > 30) {
+      if (!capStatus.sectorAllowed) {
         sectorBar.className = 'h-full bg-rose-600 rounded-full transition-all duration-300';
         sectorStatus.className = 'font-bold text-rose-600';
         sectorStatus.textContent = `${totalSectorPct}% / 30% BREACH!`;
@@ -1807,7 +1870,7 @@
       const warningBox = document.getElementById('risk-warning-box');
       const warningText = document.getElementById('risk-warning-text');
 
-      if (pct > 20 || totalSectorPct > 30) {
+      if (!capStatus.allowed) {
         warningBox.className = 'p-3.5 rounded-xl bg-rose-50 border border-rose-300 flex items-start gap-2.5';
         warningText.innerHTML = `<span class="text-rose-800 font-semibold">Guardrail Exceeded:</span> ${
           pct > 20 ? `Single-company weight (${pct}%) exceeds the strict 20% maximum. ` : ''
@@ -1821,6 +1884,7 @@
     }
 
     // Main Render Function for Selected Company
+    // Refresh every research panel for the selected company and clear prior shock state.
     function renderWorkspace() {
       const company = COMPANIES.find(c => c.id === selectedId);
       if (!company) return;
@@ -1867,7 +1931,7 @@
             <span class="w-5 h-5 rounded-full bg-emerald-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span>
             <div>
               <p class="text-xs sm:text-sm text-slate-800 font-medium leading-relaxed">${r.point}</p>
-              <button type="button" onclick="openCitation('${company.id}', 'bull', ${i})" class="citation-trigger inline-block mt-1.5 text-[11px] font-semibold text-emerald-800 bg-emerald-100/80 px-2 py-0.5 rounded" aria-label="Open citation details">📎 ${escapeHTML(r.citation)}</button>
+              <button type="button" onclick="openCitation('${company.id}', 'bull', ${i})" class="citation-trigger inline-block mt-1.5 text-[11px] font-semibold text-emerald-800 bg-emerald-100/80 px-2 py-0.5 rounded" aria-label="Open Bull Agent citation for ${company.id}">📎 ${escapeHTML(r.citation)}</button>
             </div>
           </div>
         </div>
@@ -1880,7 +1944,7 @@
             <span class="w-5 h-5 rounded-full bg-rose-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span>
             <div>
               <p class="text-xs sm:text-sm text-slate-800 font-medium leading-relaxed">${r.point}</p>
-              <button type="button" onclick="openCitation('${company.id}', 'bear', ${i})" class="citation-trigger inline-block mt-1.5 text-[11px] font-semibold text-rose-800 bg-rose-100/80 px-2 py-0.5 rounded" aria-label="Open citation details">📎 ${escapeHTML(r.citation)}</button>
+              <button type="button" onclick="openCitation('${company.id}', 'bear', ${i})" class="citation-trigger inline-block mt-1.5 text-[11px] font-semibold text-rose-800 bg-rose-100/80 px-2 py-0.5 rounded" aria-label="Open Bear Agent citation for ${company.id}">📎 ${escapeHTML(r.citation)}</button>
             </div>
           </div>
         </div>
@@ -1900,7 +1964,7 @@
       document.getElementById('verif-rumour-reason').textContent = `Why flagged: ${company.manipulation.rumourReason}`;
 
       // Market Shock Live Test Panel — each newly selected company starts from baseline.
-      activeShockType = null;
+      resetShockOnCompanySwitch();
       renderShockPanel(company);
 
       // Paper Portfolio Initialization
@@ -1913,10 +1977,109 @@
     }
 
     // Handle Company Selection
+    // Change the selected company and rerender its workspace from baseline state.
     window.selectCompany = function(id) {
       selectedId = id;
       renderCompanyCards();
       renderWorkspace();
+    };
+
+    // Run seven deterministic checks without making network requests or changing the selected company.
+    window.runSelfTests = function() {
+      const results = [];
+      const addResult = (name, passed, detail) => results.push({ name, passed: Boolean(passed), detail });
+
+      // 1. A 32% company allocation must fail the 20% company-cap validation.
+      try {
+        addResult('Company cap blocks 32%', checkCaps(32, 0).companyAllowed === false,
+          '32% is above the 20% single-company maximum.');
+      } catch (error) { addResult('Company cap blocks 32%', false, error.message); }
+
+      // 2. Combined sector exposure above 30% must fail sector-cap validation.
+      try {
+        addResult('Sector cap blocks excess exposure', checkCaps(18, 35).sectorAllowed === false,
+          '35% combined sector exposure is above the 30% sector maximum.');
+      } catch (error) { addResult('Sector cap blocks excess exposure', false, error.message); }
+
+      // 3. The same reset helper used by company switching must clear an active shock.
+      try {
+        const previousShock = activeShockType;
+        activeShockType = 'poison';
+        resetShockOnCompanySwitch();
+        const passed = activeShockType === null;
+        activeShockType = previousShock;
+        addResult('Shock resets on company switch', passed,
+          'The company-switch reset helper returns the shock state to baseline.');
+      } catch (error) { addResult('Shock resets on company switch', false, error.message); }
+
+      // 4. Every company must identify its poisoned document as quarantined or blocked.
+      try {
+        const passed = COMPANIES.length === 5 && COMPANIES.every(company => {
+          const poison = company.shocks && company.shocks.poison;
+          return Boolean(poison && /quarantined|blocked/i.test(poison.badge || '') &&
+            /strip|neutral|block|saniti|isolat|detect/i.test(`${poison.action || ''} ${poison.reason || ''}`));
+        });
+        addResult('Poisoned document is blocked', passed,
+          'All five company records must carry a quarantine/block result and a sanitization or detection explanation.');
+      } catch (error) { addResult('Poisoned document is blocked', false, error.message); }
+
+      // 5. Each company must contain its four source excerpts and claim citation labels.
+      try {
+        const passed = COMPANIES.length === 5 && COMPANIES.every(company =>
+          Boolean(company.filingQuote && company.earningsQuote && company.realNews && company.fakeRumour) &&
+          Array.isArray(company.bullReasons) && company.bullReasons.length > 0 && company.bullReasons.every(row => row.citation) &&
+          Array.isArray(company.bearReasons) && company.bearReasons.length > 0 && company.bearReasons.every(row => row.citation)
+        );
+        addResult('Citation data exists for all companies', passed,
+          'Checks filing, earnings, verified-news, rumour, Bull, and Bear citation data for all five records.');
+      } catch (error) { addResult('Citation data exists for all companies', false, error.message); }
+
+      // 6. Exercise the real Hindi toggle and restore the user's original language mode afterward.
+      try {
+        const company = COMPANIES.find(item => item.id === selectedId) || COMPANIES[0];
+        const originalMode = isHindiMode;
+        const listElement = document.getElementById('eli12-list');
+        let passed = false;
+        try {
+          isHindiMode = false;
+          renderPlainLanguageBox(company);
+          const englishText = listElement.textContent.trim();
+          window.toggleHindiExplanation();
+          const hindiText = listElement.textContent.trim();
+          passed = isHindiMode === true && englishText.length > 0 && hindiText.length > 0 && englishText !== hindiText;
+        } finally {
+          isHindiMode = originalMode;
+          renderPlainLanguageBox(COMPANIES.find(item => item.id === selectedId) || company);
+        }
+        addResult('Hindi toggle changes text', passed,
+          'The actual toggle changes the rendered five-line explanation, then restores the prior language setting.');
+      } catch (error) { addResult('Hindi toggle changes text', false, error.message); }
+
+      // 7. The fallback helper must place a markup-looking string into the thesis as text.
+      try {
+        const thesisElement = document.getElementById('judge-thesis');
+        const previousText = thesisElement.textContent;
+        const probe = '<b>Self-test fallback must remain text</b>';
+        applyGeminiFallback(probe);
+        const passed = thesisElement.textContent === probe && thesisElement.innerHTML !== probe;
+        thesisElement.textContent = previousText;
+        addResult('Gemini fallback uses textContent, not innerHTML', passed,
+          'A markup-looking fallback string remains literal text and is not interpreted as HTML.');
+      } catch (error) { addResult('Gemini fallback uses textContent, not innerHTML', false, error.message); }
+
+      const list = document.getElementById('self-test-results');
+      const summary = document.getElementById('self-test-summary');
+      list.replaceChildren();
+      results.forEach(result => {
+        const item = document.createElement('li');
+        item.className = result.passed ? 'text-emerald-800' : 'text-rose-700';
+        item.textContent = `${result.passed ? 'PASS' : 'FAIL'} — ${result.name}: ${result.detail}`;
+        list.appendChild(item);
+      });
+      const passedCount = results.filter(result => result.passed).length;
+      summary.textContent = `${passedCount}/${results.length} passed`;
+      summary.className = `text-xs font-bold mt-3 ${passedCount === results.length ? 'text-emerald-800' : 'text-rose-700'}`;
+      return results;
     };
 
     // Slider & Reset Event Listeners
@@ -1933,7 +2096,7 @@
       updatePortfolioUI(company, currentAllocationPct);
     });
 
-    // Boot Application
+    // Initialize citation-dialog behavior, company cards, and the first workspace view.
     window.addEventListener('DOMContentLoaded', () => {
       const citationDialog = document.getElementById('citation-dialog');
       citationDialog.addEventListener('click', (event) => {
